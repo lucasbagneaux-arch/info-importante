@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mise à jour urgente</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #fff7ed;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      max-width: 420px;
+    }
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+      height: 52px;
+    }
+    button {
+      padding: 0.75rem 1.4rem;
+      border: 0;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #yes { background: #16a34a; color: white; }
+    #no  { background: #e5e7eb; color: #111827; position: relative; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Alerte familiale 🚨</h1>
+    <p>Tu as été élue <strong>meilleure cousine</strong>. Acceptes-tu de payer le prochain goûter ?</p>
+    <div class="actions">
+      <button id="yes">Oui, évidemment</button>
+      <button id="no">Non</button>
+    </div>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const msg = document.getElementById('msg');
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = (Math.random() - 0.5) * 260;
+      const y = (Math.random() - 0.5) * 140;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      msg.textContent = "Contrat signé. Capture d'écran obligatoire dans le groupe famille.";
+    });
+  </script>
+</body>
+</html>
